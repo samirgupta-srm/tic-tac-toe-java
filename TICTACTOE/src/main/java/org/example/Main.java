@@ -1,70 +1,59 @@
 package org.example;
 
-import java.util.Scanner;
-
 public class Main {
 
-        // Method to print board
-        public static void printBoard(char[][] board) {
+        // Method to check winner
+        public static boolean checkWinner(char[][] board, char symbol) {
+
+                // Check rows
                 for (int i = 0; i < 3; i++) {
-                        for (int j = 0; j < 3; j++) {
-                                System.out.print(board[i][j] + " ");
+                        if (board[i][0] == symbol &&
+                                board[i][1] == symbol &&
+                                board[i][2] == symbol) {
+                                return true;
                         }
-                        System.out.println();
                 }
+
+                // Check columns
+                for (int j = 0; j < 3; j++) {
+                        if (board[0][j] == symbol &&
+                                board[1][j] == symbol &&
+                                board[2][j] == symbol) {
+                                return true;
+                        }
+                }
+
+                // Check diagonals
+                if (board[0][0] == symbol &&
+                        board[1][1] == symbol &&
+                        board[2][2] == symbol) {
+                        return true;
+                }
+
+                if (board[0][2] == symbol &&
+                        board[1][1] == symbol &&
+                        board[2][0] == symbol) {
+                        return true;
+                }
+
+                return false;
         }
 
         public static void main(String[] args) {
 
+                // Sample board (test case)
                 char[][] board = {
-                        {'-', '-', '-'},
-                        {'-', '-', '-'},
+                        {'X', 'X', 'X'},
+                        {'O', '-', 'O'},
                         {'-', '-', '-'}
                 };
 
-                Scanner sc = new Scanner(System.in);
-
                 char currentPlayer = 'X';
-                boolean gameRunning = true;
-                int moves = 0;
 
-                // UC8: Game loop
-                while (gameRunning) {
-
-                        printBoard(board);
-
-                        System.out.print("Player " + currentPlayer + ", enter position (1-9): ");
-                        int pos = sc.nextInt();
-
-                        // Convert
-                        int row = (pos - 1) / 3;
-                        int col = (pos - 1) % 3;
-
-                        // Simple validation
-                        if (pos < 1 || pos > 9 || board[row][col] != '-') {
-                                System.out.println("Invalid move, try again!");
-                                continue;
-                        }
-
-                        // Place move
-                        board[row][col] = currentPlayer;
-                        moves++;
-
-                        // --- Stop Conditions (basic for UC8) ---
-                        if (moves == 9) {
-                                System.out.println("Game Draw!");
-                                gameRunning = false;
-                        }
-
-                        // Switch player
-                        if (currentPlayer == 'X') {
-                                currentPlayer = 'O';
-                        } else {
-                                currentPlayer = 'X';
-                        }
+                if (checkWinner(board, currentPlayer)) {
+                        System.out.println("Player " + currentPlayer + " wins!");
+                } else {
+                        System.out.println("No winner yet.");
                 }
-
-                printBoard(board);
-                System.out.println("Game Over");
         }
 }
