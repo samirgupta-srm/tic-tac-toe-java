@@ -1,12 +1,17 @@
 package org.example;
 
-import java.util.Random;
+import java.util.Scanner;
 
 public class Main {
 
-        // Method to place move
-        public static void placeMove(char[][] board, int row, int col, char symbol) {
-                board[row][col] = symbol;
+        // Method to print board
+        public static void printBoard(char[][] board) {
+                for (int i = 0; i < 3; i++) {
+                        for (int j = 0; j < 3; j++) {
+                                System.out.print(board[i][j] + " ");
+                        }
+                        System.out.println();
+                }
         }
 
         public static void main(String[] args) {
@@ -17,35 +22,49 @@ public class Main {
                         {'-', '-', '-'}
                 };
 
-                char computerSymbol = 'O';
-                Random rand = new Random();
+                Scanner sc = new Scanner(System.in);
 
-                int position, row, col;
+                char currentPlayer = 'X';
+                boolean gameRunning = true;
+                int moves = 0;
 
-                // UC7: Loop until valid move found
-                while (true) {
-                        position = rand.nextInt(9) + 1; // 1 to 9
+                // UC8: Game loop
+                while (gameRunning) {
 
-                        row = (position - 1) / 3;
-                        col = (position - 1) % 3;
+                        printBoard(board);
 
-                        if (board[row][col] == '-') {
-                                break; // valid move
+                        System.out.print("Player " + currentPlayer + ", enter position (1-9): ");
+                        int pos = sc.nextInt();
+
+                        // Convert
+                        int row = (pos - 1) / 3;
+                        int col = (pos - 1) % 3;
+
+                        // Simple validation
+                        if (pos < 1 || pos > 9 || board[row][col] != '-') {
+                                System.out.println("Invalid move, try again!");
+                                continue;
+                        }
+
+                        // Place move
+                        board[row][col] = currentPlayer;
+                        moves++;
+
+                        // --- Stop Conditions (basic for UC8) ---
+                        if (moves == 9) {
+                                System.out.println("Game Draw!");
+                                gameRunning = false;
+                        }
+
+                        // Switch player
+                        if (currentPlayer == 'X') {
+                                currentPlayer = 'O';
+                        } else {
+                                currentPlayer = 'X';
                         }
                 }
 
-                // Place move
-                placeMove(board, row, col, computerSymbol);
-
-                System.out.println("Computer chose position: " + position);
-
-                // Print board
-                System.out.println("Updated Board:");
-                for (int i = 0; i < 3; i++) {
-                        for (int j = 0; j < 3; j++) {
-                                System.out.print(board[i][j] + " ");
-                        }
-                        System.out.println();
-                }
+                printBoard(board);
+                System.out.println("Game Over");
         }
 }
