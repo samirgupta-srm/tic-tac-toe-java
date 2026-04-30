@@ -2,58 +2,34 @@ package org.example;
 
 public class Main {
 
-        // Method to check winner
-        public static boolean checkWinner(char[][] board, char symbol) {
+        // Method to check draw
+        public static boolean isDraw(char[][] board) {
 
-                // Check rows
+                // Traverse board
                 for (int i = 0; i < 3; i++) {
-                        if (board[i][0] == symbol &&
-                                board[i][1] == symbol &&
-                                board[i][2] == symbol) {
-                                return true;
+                        for (int j = 0; j < 3; j++) {
+                                if (board[i][j] == '-') {
+                                        return false; // empty cell found → not draw
+                                }
                         }
                 }
 
-                // Check columns
-                for (int j = 0; j < 3; j++) {
-                        if (board[0][j] == symbol &&
-                                board[1][j] == symbol &&
-                                board[2][j] == symbol) {
-                                return true;
-                        }
-                }
-
-                // Check diagonals
-                if (board[0][0] == symbol &&
-                        board[1][1] == symbol &&
-                        board[2][2] == symbol) {
-                        return true;
-                }
-
-                if (board[0][2] == symbol &&
-                        board[1][1] == symbol &&
-                        board[2][0] == symbol) {
-                        return true;
-                }
-
-                return false;
+                return true; // no empty cells → draw
         }
 
         public static void main(String[] args) {
 
-                // Sample board (test case)
+                // Example full board
                 char[][] board = {
-                        {'X', 'X', 'X'},
-                        {'O', '-', 'O'},
-                        {'-', '-', '-'}
+                        {'X', 'O', 'X'},
+                        {'X', 'O', 'O'},
+                        {'O', 'X', 'X'}
                 };
 
-                char currentPlayer = 'X';
-
-                if (checkWinner(board, currentPlayer)) {
-                        System.out.println("Player " + currentPlayer + " wins!");
+                if (isDraw(board)) {
+                        System.out.println("Game is a Draw!");
                 } else {
-                        System.out.println("No winner yet.");
+                        System.out.println("Game is not a Draw.");
                 }
         }
 }
